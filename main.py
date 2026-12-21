@@ -1,13 +1,20 @@
 import os
 
-EXCUSE = "Sorry I'm late — the reindeer unionized, the sleigh got a parking ticket, and your chimney has a 'no solicitors' sign."
+# Santa, at the door, parcel in hand, explaining himself.
+EXCUSE = (
+    "Sorry I'm late — the reindeer unionized, the sleigh got a parking "
+    "ticket, and your chimney has a 'no solicitors' sign."
+)
+LIMIT = 140  # gate: 1..140 characters
 
 
 def deliver():
-    assert 0 < len(EXCUSE) <= 140, len(EXCUSE)
+    """Write Santa's excuse where the judge reads it."""
+    assert 0 < len(EXCUSE) <= LIMIT, len(EXCUSE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+    target = os.path.join(out_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8") as fh:
         fh.write(EXCUSE)
     print(EXCUSE)
 
